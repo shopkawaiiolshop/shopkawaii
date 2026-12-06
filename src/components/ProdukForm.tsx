@@ -96,7 +96,7 @@ export default function ProdukForm({ awal, onSelesai }: { awal?: DraftProduk; on
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="w-24 h-24 shrink-0 rounded-2xl border-2 border-dashed border-pink-200 bg-brand-50 overflow-hidden flex items-center justify-center text-xs text-brand-600"
+          className="w-24 h-24 shrink-0 rounded-2xl border-2 border-dashed border-brand-200 bg-brand-50 overflow-hidden flex items-center justify-center text-xs text-brand-600"
         >
           {preview ? <img src={preview} className="w-full h-full object-cover" alt="" /> : '📷 Foto'}
         </button>
@@ -177,7 +177,7 @@ export default function ProdukForm({ awal, onSelesai }: { awal?: DraftProduk; on
         <Baris label={`Harga asli`} nilai={uang(p.harga_beli || 0, mu)} kecil={mu !== 'IDR' ? `kurs 1${simbol[mu]} = ${rp(kurs)}` : undefined} />
         <Baris label="Harga konversi" nilai={rp(konversi)} />
         <Baris label="+ Cargo" nilai={rp(cargo)} />
-        <Baris label="Modal per pcs" nilai={rp(modal)} tebal warna="pink" />
+        <Baris label="Modal per pcs" nilai={rp(modal)} tebal warna="brand" />
       </div>
 
       <div className="grid grid-cols-2 gap-3">

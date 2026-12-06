@@ -159,7 +159,7 @@ function KalkThailand({ onSimpan }: { onSimpan: (d: DraftProduk) => void }) {
         <Baris label="Harga asli" nilai={uang(harga, mu)} />
         <Baris label="Harga konversi" nilai={rp(konversi)} kecil={mu !== 'IDR' ? `1${simbol[mu]} = ${rp(kurs)}` : undefined} />
         <Baris label="+ Cargo pesawat" nilai={rp(cargo)} kecil={`${angka(berat / 1000)}kg × ${rp(perKg)}/kg`} />
-        <Baris label="Modal (konversi + cargo)" nilai={rp(modal)} tebal warna="pink" />
+        <Baris label="Modal (konversi + cargo)" nilai={rp(modal)} tebal warna="brand" />
       </div>
 
       <Field
@@ -328,7 +328,7 @@ function Kolom({
           <Baris label="Barang" nilai={rp(h.barangIdr)} />
           <Baris label="Cargo" nilai={rp(h.cargo)} />
           <Baris label="Total" nilai={rp(h.total)} tebal />
-          <Baris label="Modal /pcs" nilai={rp(h.perPcs)} tebal warna="pink" />
+          <Baris label="Modal /pcs" nilai={rp(h.perPcs)} tebal warna="brand" />
           {jual > 0 && (
             <Baris label="Untung /pcs" nilai={rp(jual - h.perPcs - admin)} warna={jual - h.perPcs - admin >= 0 ? 'hijau' : 'merah'} kecil={persen(((jual - h.perPcs - admin) / h.perPcs) * 100)} />
           )}
@@ -456,7 +456,7 @@ function KalkJastip() {
         <Baris label="Harga barang" nilai={rp(barang)} kecil={`${qty} × ${uang(harga, mu)}`} />
         <Baris label="Fee jastip" nilai={rp(fee)} />
         {cargoKePembeli && <Baris label="Cargo" nilai={rp(cargo)} kecil={`${rp(tarifTH)}/kg`} />}
-        <Baris label="Total tagihan pembeli" nilai={rp(total)} tebal warna="pink" />
+        <Baris label="Total tagihan pembeli" nilai={rp(total)} tebal warna="brand" />
       </div>
       <div className="rounded-2xl bg-brand-50 p-3 mt-3">
         <Baris label="Checkout di Shopee" nilai={rp(checkout)} />

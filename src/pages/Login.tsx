@@ -21,7 +21,7 @@ export default function Login() {
     <div className="min-h-screen flex items-center justify-center p-6">
       <Card className="w-full max-w-sm">
         <div className="text-center mb-6">
-          <img src="/logo.svg" alt="" className="w-16 h-16 mx-auto mb-2" />
+          <img src="/pwa-192x192.png" alt="" className="w-20 h-20 mx-auto mb-2 rounded-2xl" />
           <h1 className="text-xl font-bold">ShopKawaii</h1>
           <p className="text-sm text-gray-500">Masuk untuk owner & karyawan</p>
         </div>

@@ -37,13 +37,18 @@ VITE_SUPABASE_URL=https://xxxx.supabase.co
 VITE_SUPABASE_ANON_KEY=eyJ...
 ```
 
-## 3. Deploy ke Cloudflare Pages
+## 3. Deploy ke Cloudflare Workers
 
-1. Push repo ini ke GitHub.
-2. Cloudflare Dashboard → **Workers & Pages → Create → Pages → Connect to Git** → pilih repo.
-3. Build command: `npm run build` · Output directory: `dist`.
-4. **Environment variables**: tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`.
-5. Folder `functions/` otomatis menjadi endpoint `/api/kurs` (kurs CNY/THB, di-cache 6 jam).
+Konfigurasi ada di `wrangler.jsonc`: Worker menyajikan folder `dist` (dengan fallback SPA)
+dan endpoint `GET /api/kurs` dari `worker/index.ts` (kurs CNY/THB, di-cache 6 jam).
+
+1. Cloudflare Dashboard → **Workers & Pages → Create → Import a repository** → pilih repo ini.
+2. Build command: `npm run build` · Deploy command: `npx wrangler deploy`.
+3. **Settings → Build → Variables and secrets** (variabel *build*, bukan runtime):
+   tambahkan `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY`. Nilai ini ditanam saat `vite build`.
+4. Setiap push ke `main` otomatis di-deploy ulang.
+
+Ikon aplikasi dibuat dari `public/icon-source.png` dengan `npm run icons`.
 
 ## 4. Pasang di HP
 

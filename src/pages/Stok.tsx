@@ -54,7 +54,7 @@ export default function Stok() {
           {tampil.map((p) => {
             const l = laba(p.modal, p.harga_jual)
             return (
-              <button key={p.id} onClick={() => setEdit(p)} className="w-full text-left bg-white rounded-2xl border border-pink-100 p-3 flex gap-3">
+              <button key={p.id} onClick={() => setEdit(p)} className="w-full text-left bg-white rounded-2xl border border-brand-100 p-3 flex gap-3">
                 <div className="w-20 h-20 rounded-xl bg-brand-50 overflow-hidden shrink-0 flex items-center justify-center text-2xl">
                   {p.foto_url ? <img src={p.foto_url} alt="" className="w-full h-full object-cover" loading="lazy" /> : '🛍️'}
                 </div>

@@ -42,7 +42,7 @@ export default function Layout() {
       <main className="flex-1 p-4 pb-28">
         <Outlet />
       </main>
-      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-pink-100 pb-safe">
+      <nav className="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-brand-100 pb-safe">
         <div className="mx-auto max-w-lg grid grid-cols-5">
           {NAV.map((n) => (
             <NavLink

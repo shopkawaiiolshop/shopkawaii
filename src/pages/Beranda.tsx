@@ -75,7 +75,7 @@ export default function Beranda() {
             ['ongkir', '✈️', 'Ongkir / Cargo', 'Bandingkan maskapai'],
             ['jastip', '🛍️', 'Jastip', 'Checkout + transfer'],
           ].map(([t, e, j, d]) => (
-            <Link key={t} to={`/hitung?t=${t}`} className="bg-white rounded-2xl border border-pink-100 p-3 active:bg-brand-50">
+            <Link key={t} to={`/hitung?t=${t}`} className="bg-white rounded-2xl border border-brand-100 p-3 active:bg-brand-50">
               <div className="text-2xl">{e}</div>
               <div className="font-semibold text-sm">{j}</div>
               <div className="text-xs text-gray-400">{d}</div>

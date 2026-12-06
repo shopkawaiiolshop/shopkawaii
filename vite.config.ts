@@ -9,14 +9,14 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
+      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'pwa-192x192.png'],
       manifest: {
         name: 'ShopKawaii',
         short_name: 'ShopKawaii',
         description: 'Aplikasi internal olshop: kalkulator, stok, dan pencatatan live Shopee',
         lang: 'id',
-        theme_color: '#ec4899',
-        background_color: '#fff7fb',
+        theme_color: '#EE4D2D',
+        background_color: '#fff8f6',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

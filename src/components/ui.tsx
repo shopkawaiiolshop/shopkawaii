@@ -2,7 +2,7 @@ import { forwardRef, useEffect, useState, type ButtonHTMLAttributes, type InputH
 import { formatKetik, parseAngka, persen, rp, angka } from '../lib/format'
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <div className={`bg-white rounded-2xl shadow-sm border border-pink-100 p-4 ${className}`}>{children}</div>
+  return <div className={`bg-white rounded-2xl shadow-sm border border-brand-100 p-4 ${className}`}>{children}</div>
 }
 
 export function Judul({ children, kanan }: { children: ReactNode; kanan?: ReactNode }) {
@@ -141,10 +141,10 @@ export function Baris({
   label: ReactNode
   nilai: ReactNode
   tebal?: boolean
-  warna?: 'hijau' | 'merah' | 'pink'
+  warna?: 'hijau' | 'merah' | 'brand'
   kecil?: ReactNode
 }) {
-  const c = warna === 'hijau' ? 'text-emerald-600' : warna === 'merah' ? 'text-red-600' : warna === 'pink' ? 'text-brand-600' : ''
+  const c = warna === 'hijau' ? 'text-emerald-600' : warna === 'merah' ? 'text-red-600' : warna === 'brand' ? 'text-brand-600' : ''
   return (
     <div className={`flex items-start justify-between py-1.5 ${tebal ? 'font-semibold' : ''}`}>
       <span className="text-gray-600">
@@ -192,7 +192,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
 
 export function Stat({ label, nilai, sub }: { label: string; nilai: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="bg-white rounded-2xl border border-pink-100 p-3">
+    <div className="bg-white rounded-2xl border border-brand-100 p-3">
       <div className="text-xs text-gray-500">{label}</div>
       <div className="text-lg font-bold tabular-nums">{nilai}</div>
       {sub && <div className="text-xs text-gray-400">{sub}</div>}
