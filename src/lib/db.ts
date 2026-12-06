@@ -4,7 +4,45 @@ import { MASKAPAI_DEFAULT } from './maskapai'
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined
 const key = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
-export const supabase: SupabaseClient | null = url && key ? createClient(url, key) : null
+/** Domain email "bayangan": user cukup ketik username, aplikasi menambahkan @domain ini. */
+export const DOMAIN_LOGIN = 'shopkawaii.app'
+
+export function keEmail(username: string): string {
+  const u = username.trim().toLowerCase()
+  return u.includes('@') ? u : `${u}@${DOMAIN_LOGIN}`
+}
+
+export function keUsername(email?: string | null): string {
+  if (!email) return ''
+  return email.endsWith('@' + DOMAIN_LOGIN) ? email.slice(0, -(DOMAIN_LOGIN.length + 1)) : email
+}
+
+const KEY_INGAT = 'shopkawaii:ingat'
+export const ingatSaya = {
+  get: () => localStorage.getItem(KEY_INGAT) !== '0',
+  set: (v: boolean) => localStorage.setItem(KEY_INGAT, v ? '1' : '0'),
+}
+
+/** Sesi login: "Ingat saya" → tetap login (localStorage); jika tidak → hilang saat app ditutup. */
+const authStorage = {
+  getItem: (k: string) => localStorage.getItem(k) ?? sessionStorage.getItem(k),
+  setItem: (k: string, v: string) => {
+    if (ingatSaya.get()) {
+      localStorage.setItem(k, v)
+      sessionStorage.removeItem(k)
+    } else {
+      sessionStorage.setItem(k, v)
+      localStorage.removeItem(k)
+    }
+  },
+  removeItem: (k: string) => {
+    localStorage.removeItem(k)
+    sessionStorage.removeItem(k)
+  },
+}
+
+export const supabase: SupabaseClient | null =
+  url && key ? createClient(url, key, { auth: { storage: authStorage, persistSession: true, autoRefreshToken: true } }) : null
 export const MODE: 'supabase' | 'local' = supabase ? 'supabase' : 'local'
 
 type Row = Record<string, any>

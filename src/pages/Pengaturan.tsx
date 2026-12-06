@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { db, MODE, supabase } from '../lib/db'
+import { db, keUsername, MODE, supabase } from '../lib/db'
 import { rp } from '../lib/format'
 import { useList } from '../lib/hooks'
 import { hitungBagasi, MASKAPAI_DEFAULT } from '../lib/maskapai'
@@ -169,7 +169,7 @@ export default function Pengaturan() {
             ? 'Mode Lokal: data hanya di perangkat ini. Isi VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY agar data tersinkron untuk owner & karyawan.'
             : 'Terhubung ke Supabase. Data tersinkron antar perangkat.'}
         </p>
-        {supabase && <Btn variant="ghost" onClick={() => supabase!.auth.signOut()}>Keluar</Btn>}
+        {supabase && <AkunAktif />}
       </Card>
 
       {(berubah || msg) && (
@@ -183,6 +183,21 @@ export default function Pengaturan() {
           </div>
         </div>
       )}
+    </div>
+  )
+}
+
+function AkunAktif() {
+  const [nama, setNama] = useState('')
+  useEffect(() => {
+    supabase!.auth.getUser().then(({ data }) => setNama(keUsername(data.user?.email)))
+  }, [])
+  return (
+    <div className="flex items-center justify-between">
+      <span className="text-sm">
+        Masuk sebagai <b>{nama || '…'}</b>
+      </span>
+      <Btn variant="ghost" onClick={() => supabase!.auth.signOut()}>Keluar</Btn>
     </div>
   )
 }

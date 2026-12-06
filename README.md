@@ -28,7 +28,10 @@ npm run dev
 
 1. Buat project di <https://supabase.com> (region Singapore).
 2. **SQL Editor** → tempel isi `supabase/migrations/001_init.sql` → Run, lalu lakukan hal yang sama untuk `002_grants.sql`.
-3. **Authentication → Users → Add user**: buat akun owner & karyawan (email + password).
+3. **Authentication → Users → Add user → Create new user**: buat akun owner & karyawan.
+   Login aplikasi cukup pakai **username**, jadi isi email dengan format `username@shopkawaii.app`
+   (contoh `susanti@shopkawaii.app`) dan centang **Auto Confirm User**. Tidak ada email yang dikirim.
+   Akun dengan email biasa (mis. gmail) tetap bisa login dengan mengetik email lengkap.
    Lalu di **Authentication → Providers → Email**, matikan *Allow new users to sign up* supaya orang luar tidak bisa daftar.
 4. **Project Settings → API**: salin *Project URL* dan *anon public key* ke file `.env`:
 
