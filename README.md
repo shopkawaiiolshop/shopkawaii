@@ -27,7 +27,7 @@ npm run dev
 ## 2. Setup Supabase
 
 1. Buat project di <https://supabase.com> (region Singapore).
-2. **SQL Editor** → tempel isi `supabase/migrations/001_init.sql` → Run.
+2. **SQL Editor** → tempel isi `supabase/migrations/001_init.sql` → Run, lalu lakukan hal yang sama untuk `002_grants.sql`.
 3. **Authentication → Users → Add user**: buat akun owner & karyawan (email + password).
    Lalu di **Authentication → Providers → Email**, matikan *Allow new users to sign up* supaya orang luar tidak bisa daftar.
 4. **Project Settings → API**: salin *Project URL* dan *anon public key* ke file `.env`:
